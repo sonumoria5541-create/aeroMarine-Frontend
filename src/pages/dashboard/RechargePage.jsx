@@ -59,7 +59,13 @@ const CHANNELS = [
 const formatProofUrl = (url) => {
   if (!url) return '';
   if (url.startsWith('http://') || url.startsWith('https://')) return url;
-  const apiBase = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+  const rawBase = (
+    import.meta.env.VITE_API_URL ||
+    import.meta.env.VITE_API_BASE_URL ||
+    import.meta.env.VITE_BACKEND_URL ||
+    ''
+  ).trim();
+  const apiBase = rawBase.replace(/\/+$/, '').replace(/\/api$/, '');
   return `${apiBase}${url.startsWith('/') ? '' : '/'}${url}`;
 };
 

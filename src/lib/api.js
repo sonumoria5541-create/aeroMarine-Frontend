@@ -1,8 +1,15 @@
 import axios from 'axios';
 
-const rawApiUrl = import.meta.env.VITE_API_URL;
-const baseURL = rawApiUrl
-  ? `${rawApiUrl.replace(/\/$/, '')}/api`
+const rawApiUrl = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE_URL ||
+  import.meta.env.VITE_BACKEND_URL ||
+  ''
+).trim();
+
+const cleanUrl = rawApiUrl.replace(/\/+$/, '');
+const baseURL = cleanUrl
+  ? (cleanUrl.endsWith('/api') ? cleanUrl : `${cleanUrl}/api`)
   : '/api';
 
 export const getApiErrorMessage = (error, defaultMsg = 'An unexpected error occurred') => {
